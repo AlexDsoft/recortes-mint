@@ -23,20 +23,21 @@
 
 ## Instalación en Linux Mint
 
-1. Asegúrate de tener las dependencias nativas del sistema (habitualmente ya vienen preinstaladas en Linux Mint):
+### Opción 1: Instalador `.deb` (recomendada)
 
-       sudo apt update
-       sudo apt install -y git python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-xapp-1.0
+1. Descarga el archivo `recortes-mint_1.0.0_all.deb` desde la sección [Releases](https://github.com/AlexDsoft/recortes-mint/releases).
+2. Haz doble clic sobre el archivo descargado y pulsa **Instalar el paquete**.
+3. Búscalo como **Recortes Mint** en el menú de inicio para anclarlo al panel o ejecútalo en segundo plano en la bandeja del sistema con:
 
-2. Clona el repositorio y ejecuta el instalador:
+       recortes-mint &
 
-       git clone https://github.com/AlexDsoft/recortes-mint.git
-       cd recortes-mint
-       ./install.sh
+### Opción 2: Desde el código fuente
 
-3. Búscalo como **Recortes Mint** en el menú de aplicaciones para anclarlo al panel o ejecútalo en segundo plano en la bandeja del sistema con:
+    git clone https://github.com/AlexDsoft/recortes-mint.git
+    cd recortes-mint
+    ./install.sh
 
-       ~/.local/bin/recortes-mint &
+También puedes generar tu propio paquete `.deb` ejecutando `./build-deb.sh`.
 
 ## Licencia y gratuidad
 
