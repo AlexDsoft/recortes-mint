@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="frameGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2ecc71"/>
+      <stop offset="100%" stop-color="#219653"/>
+    </linearGradient>
+    <linearGradient id="camGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo sutil del área de recorte -->
+  <rect x="11" y="11" width="38" height="33" rx="5" fill="#2ecc71" fill-opacity="0.18"/>
+
+  <!-- Marco de selección superior izquierdo (verde) -->
+  <path d="M 11 43 V 16 A 5 5 0 0 1 16 11 H 44 A 5 5 0 0 1 49 16 V 23"
+        fill="none" stroke="url(#frameGrad)" stroke-width="6"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Disparador y visor superior de la cámara -->
+  <rect x="25" y="25.5" width="5.5" height="3.5" rx="1.5" fill="#f59e0b"/>
+  <path d="M 32.5 29 L 35.5 24 H 45.5 L 48.5 29 Z" fill="#1e40af"/>
+
+  <!-- Cuerpo principal de la cámara (azul) -->
+  <rect x="21" y="29" width="36" height="25" rx="5.5" fill="url(#camGrad)"/>
+
+  <!-- Flash amarillo -->
+  <circle cx="51" cy="34.5" r="2" fill="#fde047"/>
+
+  <!-- Objetivo / lente con brillo -->
+  <circle cx="39" cy="41.5" r="8.5" fill="#ffffff"/>
+  <circle cx="39" cy="41.5" r="5.5" fill="#06b6d4"/>
+  <circle cx="39" cy="41.5" r="2.7" fill="#1e3a8a"/>
+  <circle cx="37" cy="39.5" r="1.2" fill="#ffffff"/>
+</svg>
