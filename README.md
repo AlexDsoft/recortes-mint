@@ -5,7 +5,7 @@
 <h1 align="center">Recortes Mint</h1>
 
 <p align="center">
-  Herramienta gratuita y libre (<strong>GNU GPLv3</strong>) de captura de pantalla para <strong>Linux Mint (Cinnamon)</strong>, diseñada para recortar sin distracciones visuales y con una barra de controles en posición fija.
+  Herramienta gratuita y libre (<strong>GNU GPLv3</strong>) de captura de pantalla para escritorios Linux (Cinnamon / KDE Plasma), diseñada para recortar sin distracciones visuales y con una barra de controles en posición fija.
 </p>
 
 ---
@@ -13,21 +13,22 @@
 ## Características principales
 
 - **Cero ruido visual al iniciar:** al activar la captura, toda la pantalla se atenúa suavemente y el cursor cambia a una cruz (`+`) sin textos de ayuda ni botones flotantes.
+- **Temporizador para menús contextuales:** opciones desde la bandeja del sistema para **Capturar en 3 segundos** o **Capturar en 5 segundos**, permitiendo abrir menús desplegables antes de congelar la pantalla.
 - **Selección limpia:** el área arrastrada recupera el 100 % de su brillo original para ajustar los bordes con precisión.
-- **Barra de controles en posición fija:** al soltar el clic aparece siempre centrada en la parte inferior de la pantalla con acceso rápido a:
+- **Barra compacta de iconos en posición fija:** al soltar el clic aparece centrada en la parte inferior con etiquetas flotantes al pasar el ratón y acceso rápido a:
   - **Copiar (`Ctrl + C` / `Enter`):** envía el recorte directamente al portapapeles.
   - **Fijar en pantalla:** deja el recorte flotando encima de otras ventanas como nota visual (arrastrable con clic izquierdo y cerrable con clic derecho o doble clic).
   - **Guardar (`Ctrl + S`):** exporta la captura en formato PNG o JPEG.
-  - **Anotaciones rápidas:** flechas, recuadros y deshacer (`Ctrl + Z`).
-  - **Cancelar (`Esc` o clic derecho):** sale sin guardar.
+  - **Anotaciones rápidas:** flechas, recuadros, **inserción de texto con formato** (fuente, tamaño, negrita, cursiva, subrayado, tachado y selector de color) y deshacer (`Ctrl + Z`).
+  - **Nueva selección y Cancelar (`Esc` o clic derecho).**
 
-## Instalación en Linux Mint
+## Instalación en Linux Mint / Ubuntu / KDE
 
 ### Opción 1: Instalador `.deb` (recomendada)
 
-1. Descarga el archivo `recortes-mint_1.0.0_all.deb` desde la sección [Releases](https://github.com/AlexDsoft/recortes-mint/releases).
-2. Haz doble clic sobre el archivo descargado y pulsa **Instalar el paquete**.
-3. Búscalo como **Recortes Mint** en el menú de inicio para anclarlo al panel o ejecútalo en segundo plano en la bandeja del sistema con:
+1. Descarga el archivo `recortes-mint_1.1.0_all.deb` desde la sección [Releases](https://github.com/AlexDsoft/recortes-mint/releases).
+2. Haz doble clic sobre el archivo descargado y pulsa **Instalar el paquete** (o ejecuta `sudo apt install ./recortes-mint_1.1.0_all.deb`).
+3. Búscalo como **Recortes Mint** en el menú de aplicaciones o ejecútalo en segundo plano en la bandeja del sistema con:
 
        recortes-mint &
 

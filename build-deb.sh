@@ -2,7 +2,7 @@
 set -e
 
 APP_NAME="recortes-mint"
-VERSION="1.0.0"
+VERSION="1.1.0"
 ARCH="all"
 PKG_DIR="build_deb/${APP_NAME}_${VERSION}_${ARCH}"
 

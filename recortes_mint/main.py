@@ -25,6 +25,7 @@ class RecortesMintApp:
 
     def __init__(self, capture_on_start: bool = False):
         self.active_overlay = None
+        self.pending_timer = None
         self.status_icon = None
 
         self._setup_tray_icon()
@@ -34,19 +35,35 @@ class RecortesMintApp:
 
     def _setup_tray_icon(self):
         self.status_icon = XApp.StatusIcon()
-        self.status_icon.set_icon_name(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "recortes-mint.svg"))
+        self.status_icon.set_icon_name(
+            os.path.join(
+                os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                "data",
+                "recortes-mint.svg",
+            )
+        )
         self.status_icon.set_tooltip_text(
             f"{__app_name__} — Haz clic para capturar pantalla"
         )
         # Clic izquierdo directo inicia el recorte inmediatamente
-        self.status_icon.connect("activate", lambda *_: self.start_capture())
+        self.status_icon.connect("activate", lambda *_: self.start_capture(0))
 
         # Menú contextual para clic derecho
         menu = Gtk.Menu()
 
         item_capture = Gtk.MenuItem(label="Hacer captura ahora")
-        item_capture.connect("activate", lambda *_: self.start_capture())
+        item_capture.connect("activate", lambda *_: self.start_capture(0))
         menu.append(item_capture)
+
+        item_delay_3 = Gtk.MenuItem(label="Capturar en 3 segundos")
+        item_delay_3.connect("activate", lambda *_: self.start_capture(3))
+        menu.append(item_delay_3)
+
+        item_delay_5 = Gtk.MenuItem(label="Capturar en 5 segundos")
+        item_delay_5.connect("activate", lambda *_: self.start_capture(5))
+        menu.append(item_delay_5)
+
+        menu.append(Gtk.SeparatorMenuItem())
 
         item_about = Gtk.MenuItem(label="Acerca de (Software Libre GPLv3)")
         item_about.connect("activate", lambda *_: self._show_about())
@@ -62,17 +79,19 @@ class RecortesMintApp:
         self.status_icon.set_secondary_menu(menu)
 
     def _trigger_capture_once(self):
-        self.start_capture()
+        self.start_capture(0)
         return False
 
-    def start_capture(self):
-        if self.active_overlay is not None:
+    def start_capture(self, delay_seconds: int = 0):
+        if self.active_overlay is not None or self.pending_timer is not None:
             return
 
-        # Breve pausa para evitar capturar menús abiertos
-        GLib.timeout_add(120, self._capture_screen)
+        # Si no hay retardo, pausa breve (120 ms) para que se cierre el menú de la bandeja
+        delay_ms = delay_seconds * 1000 if delay_seconds > 0 else 120
+        self.pending_timer = GLib.timeout_add(delay_ms, self._capture_screen)
 
     def _capture_screen(self):
+        self.pending_timer = None
         root_win = Gdk.get_default_root_window()
         if not root_win:
             return False
