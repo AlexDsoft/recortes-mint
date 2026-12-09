@@ -21,13 +21,14 @@
   - **Guardar (`Ctrl + S`):** exporta la captura en formato PNG o JPEG.
   - **Anotaciones rápidas:** flechas, recuadros, **inserción de texto con formato** (fuente, tamaño, negrita, cursiva, subrayado, tachado y selector de color) y deshacer (`Ctrl + Z`).
   - **Nueva selección y Cancelar (`Esc` o clic derecho).**
+- **Actualizaciones automáticas:** comprueba en segundo plano nuevas versiones publicadas en GitHub (y permite buscarlas manualmente desde la bandeja) para descargarlas, instalarlas y reiniciar la aplicación en un clic.
 
 ## Instalación en Linux Mint / Ubuntu / KDE
 
 ### Opción 1: Instalador `.deb` (recomendada)
 
-1. Descarga el archivo `recortes-mint_1.1.0_all.deb` desde la sección [Releases](https://github.com/AlexDsoft/recortes-mint/releases).
-2. Haz doble clic sobre el archivo descargado y pulsa **Instalar el paquete** (o ejecuta `sudo apt install ./recortes-mint_1.1.0_all.deb`).
+1. Descarga el archivo `recortes-mint_1.2.0_all.deb` desde la sección [Releases](https://github.com/AlexDsoft/recortes-mint/releases).
+2. Haz doble clic sobre el archivo descargado y pulsa **Instalar el paquete** (o ejecuta `sudo apt install ./recortes-mint_1.2.0_all.deb`).
 3. Búscalo como **Recortes Mint** en el menú de aplicaciones o ejecútalo en segundo plano en la bandeja del sistema con:
 
        recortes-mint &

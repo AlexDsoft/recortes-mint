@@ -14,10 +14,11 @@ import gi
 gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
 gi.require_version("XApp", "1.0")
-from gi.repository import Gtk, Gdk, GLib, XApp
+from gi.repository import Gtk, Gdk, GdkPixbuf, GLib, XApp
 
 from recortes_mint import __app_name__, __version__
 from recortes_mint.overlay import CaptureOverlayWindow
+from recortes_mint.updater import UpdateManager
 
 
 class RecortesMintApp:
@@ -27,11 +28,24 @@ class RecortesMintApp:
         self.active_overlay = None
         self.pending_timer = None
         self.status_icon = None
+        self.updater = UpdateManager()
 
         self._setup_tray_icon()
 
         if capture_on_start:
             GLib.timeout_add(160, self._trigger_capture_once)
+
+        # Comprobar actualizaciones 5 s después de arrancar y cada 4 horas
+        GLib.timeout_add_seconds(5, self._initial_update_check)
+        GLib.timeout_add_seconds(4 * 3600, self._periodic_update_check)
+
+    def _initial_update_check(self):
+        self.updater.check_for_updates(silent=True)
+        return False
+
+    def _periodic_update_check(self):
+        self.updater.check_for_updates(silent=True)
+        return True
 
     def _setup_tray_icon(self):
         self.status_icon = XApp.StatusIcon()
@@ -43,7 +57,7 @@ class RecortesMintApp:
             )
         )
         self.status_icon.set_tooltip_text(
-            f"{__app_name__} — Haz clic para capturar pantalla"
+            f"{__app_name__} v{__version__} — Haz clic para capturar pantalla"
         )
         # Clic izquierdo directo inicia el recorte inmediatamente
         self.status_icon.connect("activate", lambda *_: self.start_capture(0))
@@ -64,6 +78,10 @@ class RecortesMintApp:
         menu.append(item_delay_5)
 
         menu.append(Gtk.SeparatorMenuItem())
+
+        item_update = Gtk.MenuItem(label="Buscar actualizaciones")
+        item_update.connect("activate", lambda *_: self.updater.check_for_updates(silent=False))
+        menu.append(item_update)
 
         item_about = Gtk.MenuItem(label="Acerca de (Software Libre GPLv3)")
         item_about.connect("activate", lambda *_: self._show_about())
@@ -120,7 +138,17 @@ class RecortesMintApp:
             "limpias en Linux Mint."
         )
         about.set_license_type(Gtk.License.GPL_3_0)
-        about.set_logo_icon_name("applets-screenshooter")
+        about.set_logo(
+            GdkPixbuf.Pixbuf.new_from_file_at_size(
+                os.path.join(
+                    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                    "data",
+                    "recortes-mint.svg",
+                ),
+                64,
+                64,
+            )
+        )
         about.run()
         about.destroy()
 
